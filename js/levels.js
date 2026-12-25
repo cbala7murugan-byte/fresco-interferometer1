@@ -402,6 +402,112 @@
         }), ctx.tide.direction);
         return [primary, out];
       }
+    },
+
+    // =====================================================
+    // LEVEL 6 — THE GRAND INTERFEROMETER (FINALE)
+    // =====================================================
+    {
+      id: 6,
+      title: 'The Grand Interferometer',
+      theme: 'The Master Renaissance Dome',
+      difficulty: 'Very Hard',
+      parTime: 85,
+      objective: 'Stabilize all 6 dome conduits simultaneously and hold the central oculus through the tide sequence.',
+      hint: 'Balance Splitter (0°) for NW/SW arches, set Harmonic to 1.5×, center the Slider, and align the outer Wet Mirrors.',
+      holdRequired: 3.5,
+      tide: {
+        enabled: true,
+        cycleDuration: 16,
+        requiredCycles: 2,
+        floodPhaseShift: Math.PI * 0.5,
+        sequence: ['ebb', 'flood', 'flood', 'ebb']
+      },
+      resonance: { initialValue: 20, warningThreshold: 54, dangerThreshold: 76, gainRate: 8.8, decayRate: 13.5, damageRate: 15 },
+      maxAdjustments: 34,
+      hazardInterval: 18,
+      hazardPulse: 5,
+      stages: [
+        { label: 'Stage 1/3: Stabilize outer dome channels', junctionIds: ['j1', 'j2', 'j4', 'j5'], target: 76 },
+        { label: 'Stage 2/3: Align central interferometer', junctionIds: ['j3', 'j6'], target: 78 },
+        { label: 'Stage 3/3: Hold all 6 basins steady through tide', junctionIds: ['j1', 'j2', 'j3', 'j4', 'j5', 'j6'], target: 78 }
+      ],
+      channels: [
+        { id: 'c1', x1: 100, y1: 190, x2: 495, y2: 190, width: 34, label: 'NW Rib' },
+        { id: 'c2', x1: 100, y1: 540, x2: 495, y2: 540, width: 34, label: 'SW Rib' },
+        { id: 'c3', x1: 350, y1: 365, x2: 850, y2: 365, width: 46, label: 'Grand Oculus' },
+        { id: 'c4', x1: 705, y1: 190, x2: 1100, y2: 190, width: 34, label: 'NE Rib' },
+        { id: 'c5', x1: 705, y1: 540, x2: 1100, y2: 540, width: 34, label: 'SE Rib' },
+        { id: 'c6', x1: 600, y1: 120, x2: 600, y2: 610, width: 32, label: 'Meridian' }
+      ],
+      sources: [
+        { id: 's1', x: 100, y: 190, amplitude: 17, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's2', x: 100, y: 540, amplitude: 17, k: W, omega: OM, phase: Math.PI * 0.25, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's3', x: 350, y: 365, amplitude: 22, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's4', x: 1100, y: 190, amplitude: 17, k: W, omega: OM * 1.5, phase: 0, direction: -1, color: '#d97864', label: '1.5×' },
+        { id: 's5', x: 1100, y: 540, amplitude: 17, k: W, omega: OM, phase: Math.PI * 0.5, direction: -1, color: '#5ec4be', label: '1.0×', floodPhaseOffset: Math.PI * 0.5 },
+        { id: 's6', x: 600, y: 120, amplitude: 16, k: W, omega: OM, phase: 0, direction: 1, color: '#78b5d9', label: '1.0×' }
+      ],
+      components: [
+        {
+          id: 'sp6', type: 'splitter', label: 'West Splitter', x: 175, y: 365, radius: 26,
+          angle: 90, stepDeg: 45, splitRatioBase: 1.0, targetEbbAngle: 0, targetFloodAngle: 0,
+          outputJunctionIds: ['j1', 'j2']
+        },
+        {
+          id: 'sl6', type: 'slider', label: 'Oculus Rail', x: 600, y: 270, radius: 24,
+          rail: { x1: 455, y1: 270, x2: 745, y2: 270 }, slideT: 0.18, slidePhaseSpan: Math.PI * 2,
+          outputJunctionIds: ['j3']
+        },
+        {
+          id: 't6', type: 'tuner', label: 'NE Crystal', x: 905, y: 128, radius: 23,
+          harmonicIndex: 1, targetEbbAngle: 270, targetFloodAngle: 270,
+          outputJunctionIds: ['j4']
+        },
+        {
+          id: 'p6', type: 'phase', label: 'SE Phase', x: 905, y: 598, radius: 23,
+          angle: 90, stepDeg: 90, phasePerStep: Math.PI * 0.5, phaseBase: Math.PI * 0.5,
+          targetEbbAngle: 180, targetFloodAngle: 270, outputJunctionIds: ['j5'],
+          plaster: { wet: true, dryTime: 18, temporaryLock: true, relockDuration: 7 }
+        },
+        {
+          id: 'r6', type: 'reflector', label: 'Meridian Mirror', x: 710, y: 472, radius: 24,
+          angle: 135, stepDeg: 45, targetEbbAngle: 90, targetFloodAngle: 270,
+          outputJunctionIds: ['j6'],
+          plaster: { wet: true, dryTime: 14, temporaryLock: true, relockDuration: 7 }
+        }
+      ],
+      junctions: [
+        { id: 'j1', label: 'NW Rib', channelId: 'c1', sourceId: 's1', x: 320, y: 190, radius: 28, sampleX: 220, targetCancellation: 76, controlIds: ['sp6'] },
+        { id: 'j2', label: 'SW Rib', channelId: 'c2', sourceId: 's2', x: 320, y: 540, radius: 28, sampleX: 220, targetCancellation: 76, controlIds: ['sp6'] },
+        { id: 'j3', label: 'Grand Oculus', channelId: 'c3', sourceId: 's3', x: 600, y: 365, radius: 42, sampleX: 250, targetCancellation: 78, controlIds: ['sl6'], weight: 1.5 },
+        { id: 'j4', label: 'NE Rib', channelId: 'c4', sourceId: 's4', x: 905, y: 190, radius: 28, sampleX: 200, targetCancellation: 76, controlIds: ['t6'] },
+        { id: 'j5', label: 'SE Rib', channelId: 'c5', sourceId: 's5', x: 905, y: 540, radius: 28, sampleX: 200, targetCancellation: 76, controlIds: ['p6'] },
+        { id: 'j6', label: 'Meridian', channelId: 'c6', sourceId: 's6', x: 600, y: 495, radius: 28, sampleX: 375, targetCancellation: 76, controlIds: ['r6'], weight: 1.2 }
+      ],
+      evaluateJunction(junction, ctx) {
+        const src = ctx.sourceMap[junction.sourceId];
+        const primary = ctx.tide.applyToWave(src);
+        if (junction.id === 'j1') {
+          return [primary, F.Mosaic.transformWave(ctx.compMap.sp6, F.Waves.deriveWave(primary, {
+            phase: primary.phase + Math.PI, color: '#e9c972'
+          }), ctx.tide.direction, 0)];
+        }
+        if (junction.id === 'j2') {
+          return [primary, F.Mosaic.transformWave(ctx.compMap.sp6, F.Waves.deriveWave(primary, {
+            phase: primary.phase + Math.PI - Math.PI * 0.25, color: '#e9c972'
+          }), ctx.tide.direction, 1)];
+        }
+        if (junction.id === 'j5') {
+          return [primary, F.Mosaic.transformWave(ctx.compMap.p6, F.Waves.deriveWave(primary, {
+            phase: 0, color: '#e9c972'
+          }), ctx.tide.direction)];
+        }
+        const comp = ctx.compMap[junction.controlIds[0]];
+        return [primary, F.Mosaic.transformWave(comp, F.Waves.deriveWave(primary, {
+          phase: primary.phase + Math.PI, color: '#e9c972'
+        }), ctx.tide.direction)];
+      }
     }
   ];
 
