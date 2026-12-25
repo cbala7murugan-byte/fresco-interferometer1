@@ -40,7 +40,14 @@
       F.Storage.set('lastLaunch', new Date().toISOString());
     }
 
-    setLoadingProgress(75, 'Preparing dome scaffold');
+    setLoadingProgress(65, 'Initializing dome canvas');
+    const canvas = document.getElementById('game-canvas');
+    if (canvas && F.CanvasEngine) {
+      F.engine = new F.CanvasEngine(canvas);
+      F.engine.start();
+    }
+
+    setLoadingProgress(85, 'Preparing dome scaffold');
     if (F.Game && typeof F.Game.init === 'function') {
       F.Game.init();
     }
