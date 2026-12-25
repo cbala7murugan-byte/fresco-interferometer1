@@ -23,6 +23,9 @@
     junctions: [],
     compMap: Object.create(null),
     sourceMap: Object.create(null),
+    junctionMap: Object.create(null),
+    junctionByChannel: Object.create(null),
+    hudTimer: 0,
     selectedComp: null,
     particles: [],
 
@@ -127,6 +130,13 @@
       this.components.forEach((c) => { this.compMap[c.id] = c; });
       this.sourceMap = Object.create(null);
       this.sources.forEach((s) => { this.sourceMap[s.id] = s; });
+      this.junctionMap = Object.create(null);
+      this.junctionByChannel = Object.create(null);
+      this.junctions.forEach((j) => {
+        this.junctionMap[j.id] = j;
+        if (j.channelId) this.junctionByChannel[j.channelId] = j;
+      });
+      this.hudTimer = 0;
 
       this.tide.reset(def.tide || {});
       this.resonance.reset(def.resonance || {});
@@ -518,7 +528,11 @@
         return;
       }
 
-      this.updateHud();
+      this.hudTimer += dt;
+      if (this.hudTimer >= 0.08) {
+        this.hudTimer = 0;
+        this.updateHud();
+      }
     },
 
     triggerVictory() {
@@ -678,7 +692,7 @@
       ctx.lineWidth = 2.5;
       this.components.forEach((comp) => {
         (comp.outputJunctionIds || []).forEach((jid) => {
-          const j = this.junctions.find((jn) => jn.id === jid);
+          const j = this.junctionMap[jid];
           if (!j) return;
           ctx.beginPath();
           ctx.moveTo(comp.x, comp.y);
@@ -697,7 +711,7 @@
 
       // 3. Travelling primary & resultant waves on each channel
       this.channels.forEach((ch) => {
-        const j = this.junctions.find((jn) => jn.channelId === ch.id);
+        const j = this.junctionByChannel[ch.id];
         if (j && this.junctionWaves[j.id]) {
           const waves = this.junctionWaves[j.id];
           const res = this.junctionResults[j.id];

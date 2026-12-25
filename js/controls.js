@@ -28,6 +28,7 @@
         const pt = F.engine.screenToWorld(e.clientX, e.clientY);
         const comp = this.handlers.pickComponent ? this.handlers.pickComponent(pt.x, pt.y) : null;
         if (comp) {
+          const wasAlreadySelected = comp.selected;
           this.handlers.selectComponent(comp);
           if (comp.draggable && !F.Mosaic.isLocked(comp)) {
             this.draggingComp = comp;
@@ -35,6 +36,9 @@
             try { this.canvas.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
           } else {
             this.draggingComp = null;
+            if (wasAlreadySelected && comp.rotatable && this.handlers.rotateSelected) {
+              this.handlers.rotateSelected(1);
+            }
           }
           e.preventDefault();
         } else if (this.handlers.clearSelection) {

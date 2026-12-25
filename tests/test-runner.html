@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fresco Interferometer — Test Suite</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #101926; color: #f4ebd6; padding: 2rem; }
+    h1 { font-family: Georgia, serif; color: #e9c972; margin-top: 0; }
+    .summary { padding: 0.9rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 600; }
+    .summary.pass { background: rgba(88, 176, 123, 0.2); border: 1px solid #58b07b; color: #9de8ba; }
+    .summary.fail { background: rgba(207, 70, 56, 0.22); border: 1px solid #cf4638; color: #f8a299; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.5rem 0.7rem; border-bottom: 1px solid rgba(201, 161, 77, 0.2); text-align: left; }
+    .ok { color: #7ae0a3; font-weight: 700; }
+    .bad { color: #ff8c7e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Fresco Interferometer — Automated Verification</h1>
+  <div id="summary" class="summary">Running…</div>
+  <table>
+    <thead><tr><th>Status</th><th>Suite</th><th>Test</th><th>Details</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/physics.js"></script>
+  <script src="../js/waves.js"></script>
+  <script src="../js/interference.js"></script>
+  <script src="../js/mosaic.js"></script>
+  <script src="../js/tides.js"></script>
+  <script src="../js/plaster.js"></script>
+  <script src="../js/resonance.js"></script>
+  <script src="../js/levels.js"></script>
+  <script src="../js/progression.js"></script>
+  <script src="../js/scoring.js"></script>
+  <script src="wave-tests.js"></script>
+  <script src="level-tests.js"></script>
+  <script src="scoring-tests.js"></script>
+  <script>
+    (function () {
+      const tbody = document.getElementById('results');
+      let passed = 0;
+      let failed = 0;
+
+      function assert(suite, name, cond, details) {
+        const tr = document.createElement('tr');
+        if (cond) passed += 1; else failed += 1;
+        tr.innerHTML =
+          '<td class="' + (cond ? 'ok' : 'bad') + '">' + (cond ? 'PASS' : 'FAIL') + '</td>' +
+          '<td>' + suite + '</td>' +
+          '<td>' + name + '</td>' +
+          '<td>' + (details || '') + '</td>';
+        tbody.appendChild(tr);
+      }
+
+      window.runWaveTests(assert);
+      window.runLevelTests(assert);
+      window.runScoringTests(assert);
+
+      const summary = document.getElementById('summary');
+      summary.className = 'summary ' + (failed === 0 ? 'pass' : 'fail');
+      summary.textContent = failed === 0
+        ? 'ALL ' + passed + ' TESTS PASSED (0 failures)'
+        : passed + ' passed, ' + failed + ' FAILED';
+      window.__TEST_RESULTS__ = { passed, failed };
+    })();
+  </script>
+</body>
+</html>
