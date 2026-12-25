@@ -244,6 +244,89 @@
         }
         return [primary, counter];
       }
+    },
+
+    // =====================================================
+    // LEVEL 4 — THE RESONANCE MAZE
+    // =====================================================
+    {
+      id: 4,
+      title: 'The Resonance Maze',
+      theme: 'Complex Dome Network',
+      difficulty: 'Medium-Hard',
+      parTime: 58,
+      objective: 'Balance the wave splitter and match the 1.25× harmonic across 4 linked basins.',
+      hint: 'Center the Splitter (0°) to feed both upper arches evenly, then tune the terracotta Crystal to 1.25×.',
+      holdRequired: 3.0,
+      tide: { enabled: true, cycleDuration: 22, requiredCycles: 1, floodPhaseShift: Math.PI * 0.5 },
+      resonance: { initialValue: 18, warningThreshold: 56, dangerThreshold: 76, gainRate: 8.5, decayRate: 12, damageRate: 15 },
+      maxAdjustments: null,
+      channels: [
+        { id: 'c1', x1: 110, y1: 205, x2: 640, y2: 205, width: 40, label: 'Upper Branch A' },
+        { id: 'c2', x1: 110, y1: 350, x2: 640, y2: 350, width: 40, label: 'Upper Branch B' },
+        { id: 'c3', x1: 640, y1: 275, x2: 1090, y2: 275, width: 42, label: 'Harmonic Vault' },
+        { id: 'c4', x1: 110, y1: 505, x2: 1090, y2: 505, width: 42, label: 'Lower Crossing' }
+      ],
+      sources: [
+        { id: 's1', x: 110, y: 205, amplitude: 18, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's2', x: 110, y: 350, amplitude: 18, k: W, omega: OM, phase: Math.PI * 0.25, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's3', x: 640, y: 275, amplitude: 20, k: W, omega: OM * 1.25, phase: 0, direction: 1, color: '#e08b69', label: '1.25×' },
+        { id: 's4', x: 110, y: 505, amplitude: 19, k: W, omega: OM, phase: Math.PI * 0.5, direction: 1, color: '#5ec4be', label: '1.0×', floodPhaseOffset: Math.PI * 0.5 }
+      ],
+      components: [
+        {
+          id: 'sp4', type: 'splitter', label: 'Splitter', x: 255, y: 278, radius: 29,
+          angle: 90, stepDeg: 45, splitRatioBase: 1.0,
+          targetEbbAngle: 0, targetFloodAngle: 0, outputJunctionIds: ['j1', 'j2']
+        },
+        {
+          id: 't4', type: 'tuner', label: 'Harmonic', x: 865, y: 175, radius: 28,
+          harmonicIndex: 1, targetEbbAngle: 180, targetFloodAngle: 180,
+          outputJunctionIds: ['j3']
+        },
+        {
+          id: 'p4', type: 'phase', label: 'Wet Phase', x: 600, y: 590, radius: 27,
+          angle: 90, stepDeg: 90, phasePerStep: Math.PI * 0.5, phaseBase: Math.PI * 0.5,
+          targetEbbAngle: 180, targetFloodAngle: 270, outputJunctionIds: ['j4'],
+          plaster: { wet: true, dryTime: 18, temporaryLock: true, relockDuration: 7 }
+        }
+      ],
+      junctions: [
+        { id: 'j1', label: 'Branch A', channelId: 'c1', sourceId: 's1', x: 435, y: 205, radius: 34, sampleX: 325, targetCancellation: 80, controlIds: ['sp4'], weight: 1.1 },
+        { id: 'j2', label: 'Branch B', channelId: 'c2', sourceId: 's2', x: 435, y: 350, radius: 34, sampleX: 325, targetCancellation: 80, controlIds: ['sp4'], weight: 1.1 },
+        { id: 'j3', label: 'Harmonic', channelId: 'c3', sourceId: 's3', x: 865, y: 275, radius: 35, sampleX: 225, targetCancellation: 82, controlIds: ['t4'], weight: 1.2 },
+        { id: 'j4', label: 'Crossing', channelId: 'c4', sourceId: 's4', x: 600, y: 505, radius: 35, sampleX: 490, targetCancellation: 80, controlIds: ['p4'], weight: 1.0 }
+      ],
+      evaluateJunction(junction, ctx) {
+        const src = ctx.sourceMap[junction.sourceId];
+        const primary = ctx.tide.applyToWave(src);
+        if (junction.id === 'j1') {
+          const out = F.Mosaic.transformWave(ctx.compMap.sp4, F.Waves.deriveWave(primary, {
+            phase: primary.phase + Math.PI,
+            color: '#e9c972'
+          }), ctx.tide.direction, 0);
+          return [primary, out];
+        }
+        if (junction.id === 'j2') {
+          const out = F.Mosaic.transformWave(ctx.compMap.sp4, F.Waves.deriveWave(primary, {
+            phase: primary.phase + Math.PI - Math.PI * 0.25,
+            color: '#e9c972'
+          }), ctx.tide.direction, 1);
+          return [primary, out];
+        }
+        if (junction.id === 'j3') {
+          const out = F.Mosaic.transformWave(ctx.compMap.t4, F.Waves.deriveWave(primary, {
+            phase: primary.phase + Math.PI,
+            color: '#e9c972'
+          }), ctx.tide.direction);
+          return [primary, out];
+        }
+        const out = F.Mosaic.transformWave(ctx.compMap.p4, F.Waves.deriveWave(primary, {
+          phase: 0,
+          color: '#e9c972'
+        }), ctx.tide.direction);
+        return [primary, out];
+      }
     }
   ];
 
