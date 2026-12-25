@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/dome-emblem.svg" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/gameplay.css" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -30,6 +31,100 @@
     <main id="game-stage" class="game-stage" aria-label="Fresco Interferometer workspace">
       <canvas id="game-canvas" aria-label="Renaissance dome wave interferometer canvas"></canvas>
     </main>
+
+    <!-- Gameplay HUD -->
+    <div id="gameplay-hud" class="hud is-hidden" aria-label="Gameplay status">
+      <div class="hud-top">
+        <div class="hud-card">
+          <span class="hud-label" id="hud-level">LVL 1 • The First Resonance</span>
+          <span class="hud-sub" id="hud-objective">Stabilize both channels</span>
+        </div>
+        <div class="hud-card hud-tide is-ebb" id="hud-tide-card">
+          <span class="hud-label">Tide Current</span>
+          <span class="hud-value" id="hud-tide-state">STEADY EBB</span>
+          <span class="hud-sub hud-mono" id="hud-tide-timer">Constant Current</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Resonance</span>
+          <span class="hud-sub hud-mono" id="hud-res-value">10% • CALM</span>
+          <div class="hud-meter"><div id="hud-res-fill" class="hud-meter__fill"></div></div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-hud-hint" type="button" class="icon-btn" title="Show Hint (H)" aria-label="Show hint">?</button>
+          <button id="btn-hud-restart" type="button" class="icon-btn" title="Restart Level (R)" aria-label="Restart level">↻</button>
+          <button id="btn-hud-pause" type="button" class="icon-btn" title="Pause (Space)" aria-label="Pause">❚❚</button>
+        </div>
+      </div>
+
+      <div id="hud-toast" class="hud-toast" role="status" aria-live="polite"></div>
+
+      <div class="hud-bottom">
+        <div class="hud-status-strip">
+          <span class="hud-chip">Cancel <strong id="hud-cancel">0%</strong></span>
+          <span class="hud-chip hud-chip--goal">Hold <strong id="hud-hold">0.0 / 3.0s</strong></span>
+          <span class="hud-chip">Score <strong id="hud-score">0</strong></span>
+          <span id="hud-plaster-chip" class="hud-chip is-hidden">Plaster <strong id="hud-plaster">0 wet</strong></span>
+          <span id="hud-adj-chip" class="hud-chip is-hidden">Moves <strong id="hud-adj">0</strong></span>
+        </div>
+        <div class="hud-touch-controls" aria-label="Mosaic rotation controls">
+          <button id="btn-rot-left" type="button" class="icon-btn rotate-btn" aria-label="Rotate left">↺</button>
+          <button id="btn-rot-right" type="button" class="icon-btn rotate-btn" aria-label="Rotate right">↻</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <section data-screen="pause" class="screen screen--menu" aria-label="Pause menu">
+      <div class="menu-panel" style="max-width:380px;text-align:center;">
+        <p class="eyebrow">Chamber Suspended</p>
+        <h2 class="menu-title" style="font-size:1.85rem;margin-bottom:1.2rem;">Paused</h2>
+        <div class="menu-actions">
+          <button id="btn-pause-resume" type="button" class="btn btn--primary">Resume</button>
+          <button id="btn-pause-restart" type="button" class="btn">Restart Level</button>
+          <button id="btn-pause-howto" type="button" class="btn">How to Play</button>
+          <button id="btn-pause-menu" type="button" class="btn btn--ghost">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Victory Screen -->
+    <section data-screen="victory" class="screen screen--menu" aria-label="Victory screen">
+      <div class="menu-panel" style="max-width:440px;text-align:center;">
+        <p class="eyebrow" id="victory-level-label">Level Completed</p>
+        <h2 class="menu-title" id="victory-title" style="font-size:1.9rem;">Chamber Stabilized</h2>
+        <div id="victory-stars" class="result-stars" aria-label="Star rating">★★★</div>
+        <div class="result-stats">
+          <div class="stat-box"><span class="stat-box__label">Final Score</span><span id="victory-score" class="stat-box__value">0</span></div>
+          <div class="stat-box"><span class="stat-box__label">Accuracy</span><span id="victory-accuracy" class="stat-box__value">0%</span></div>
+          <div class="stat-box"><span class="stat-box__label">Time Taken</span><span id="victory-time" class="stat-box__value">0.0s</span></div>
+          <div class="stat-box"><span class="stat-box__label">Adjustments</span><span id="victory-adjustments" class="stat-box__value">0</span></div>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-victory-next" type="button" class="btn btn--primary">Next Chamber</button>
+          <div class="menu-actions-row">
+            <button id="btn-victory-replay" type="button" class="btn">Replay</button>
+            <button id="btn-victory-levels" type="button" class="btn">Levels</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section data-screen="gameover" class="screen screen--menu" aria-label="Game over screen">
+      <div class="menu-panel" style="max-width:410px;text-align:center;">
+        <p class="eyebrow" style="color:#f08a7c;">Dome Integrity Lost</p>
+        <h2 class="menu-title" style="font-size:1.85rem;">Resonance Breach</h2>
+        <p id="gameover-reason" class="result-reason">Excessive resonance fractured the lime plaster.</p>
+        <div class="stat-box" style="margin:0 auto 1.25rem;max-width:200px;">
+          <span class="stat-box__label">Score</span>
+          <span id="gameover-score" class="stat-box__value">0</span>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-gameover-restart" type="button" class="btn btn--primary">Restart Level</button>
+          <button id="btn-gameover-menu" type="button" class="btn btn--ghost">Main Menu</button>
+        </div>
+      </div>
+    </section>
 
     <!-- Main Menu -->
     <section data-screen="main-menu" class="screen screen--menu" aria-label="Main menu">
@@ -205,7 +300,10 @@
   <script src="js/tides.js"></script>
   <script src="js/plaster.js"></script>
   <script src="js/resonance.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/controls.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
