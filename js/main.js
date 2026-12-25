@@ -7,7 +7,7 @@
   const APP_INFO = {
     title: 'Fresco Interferometer',
     gameId: 'G1107',
-    version: '0.1.0-alpha',
+    version: '1.0.0',
     totalLevels: 6
   };
 
