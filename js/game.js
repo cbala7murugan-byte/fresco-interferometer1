@@ -582,6 +582,12 @@
 
       if (F.UI) F.UI.showScreen('victory');
       if (F.Audio && F.Audio.playVictory) F.Audio.playVictory();
+
+      // Celebratory Renaissance gold particle shower across dome oculus
+      const colors = ['#e9c972', '#73cec8', '#f4ebd6', '#66c98e'];
+      for (let i = 0; i < 4; i += 1) {
+        this.spawnBurst(300 + i * 200, 240 + (i % 2) * 180, colors[i], 14);
+      }
     },
 
     triggerGameOver(reason) {

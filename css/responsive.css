@@ -1,0 +1,180 @@
+/* =========================================================
+   Fresco Interferometer — Responsive Desktop/Tablet/Mobile
+   ========================================================= */
+
+@media (max-width: 980px) {
+  .hud-top {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .hud-top > .hud-card:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.34rem 0.65rem;
+  }
+
+  .hud-top > .hud-card:first-child .hud-sub {
+    max-width: 58%;
+    text-align: right;
+  }
+
+  .hud-toast {
+    top: 6.4rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .menu-panel {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .menu-title {
+    font-size: clamp(1.5rem, 7vw, 2.05rem);
+  }
+
+  .menu-tagline {
+    font-size: 0.88rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hud {
+    padding: max(0.42rem, env(safe-area-inset-top)) max(0.45rem, env(safe-area-inset-right)) max(0.45rem, env(safe-area-inset-bottom)) max(0.45rem, env(safe-area-inset-left));
+  }
+
+  .hud-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.38rem;
+  }
+
+  .hud-top > .hud-card:first-child {
+    grid-column: 1 / 2;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hud-top > .hud-card:first-child .hud-sub {
+    display: none;
+  }
+
+  .hud-actions {
+    grid-column: 2 / 3;
+    justify-content: flex-end;
+  }
+
+  .icon-btn {
+    min-width: 42px;
+    height: 42px;
+    font-size: 0.86rem;
+  }
+
+  .hud-card {
+    padding: 0.32rem 0.5rem;
+  }
+
+  .hud-label {
+    font-size: 0.58rem;
+  }
+
+  .hud-value {
+    font-size: 0.82rem;
+  }
+
+  .hud-sub {
+    font-size: 0.68rem;
+  }
+
+  .hud-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .hud-status-strip {
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .hud-chip {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.52rem;
+  }
+
+  .hud-touch-controls {
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .rotate-btn {
+    min-width: 72px;
+    height: 46px;
+    font-size: 1.1rem;
+  }
+
+  .hud-toast {
+    top: 7.4rem;
+    width: 92vw;
+    font-size: 0.75rem;
+    padding: 0.45rem 0.8rem;
+  }
+
+  .result-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+
+  .setting-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Short landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hud-top {
+    grid-template-columns: minmax(140px, 1fr) minmax(130px, 0.9fr) minmax(130px, 0.9fr) auto;
+  }
+
+  .hud-top > .hud-card:first-child {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hud-top > .hud-card:first-child .hud-sub {
+    display: none;
+  }
+
+  .hud-toast {
+    top: 3.9rem;
+  }
+
+  .rotate-btn {
+    height: 38px;
+    min-width: 50px;
+  }
+
+  .menu-panel {
+    max-height: 94vh;
+    padding: 1rem 1.25rem;
+  }
+
+  .menu-crest {
+    display: none;
+  }
+}
