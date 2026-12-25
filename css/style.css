@@ -1,0 +1,236 @@
+/* =========================================================
+   Fresco Interferometer — Core Renaissance Design System
+   ========================================================= */
+
+:root {
+  /* Renaissance Pigment Palette */
+  --navy-deep: #101926;
+  --navy-mid: #1a2738;
+  --navy-water: #153245;
+  --slate-stone: #2b3847;
+  --marble-dark: #3a4552;
+  --parchment: #f4ebd6;
+  --parchment-dim: #d8caa9;
+  --stone-muted: #9aa09f;
+  --gold: #c9a14d;
+  --gold-bright: #e9c972;
+  --gold-dim: #7f642c;
+  --terracotta: #b85d43;
+  --terracotta-deep: #853c28;
+  --crimson-alert: #cf4638;
+  --turquoise: #43a3a0;
+  --turquoise-bright: #73cec8;
+  --emerald-calm: #58b07b;
+  --plaster-wet: #efe9dc;
+  --plaster-dry: #b9ae98;
+
+  /* Typography */
+  --font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Elevation & Borders */
+  --border-gold: 1px solid rgba(201, 161, 77, 0.45);
+  --border-gold-strong: 1.5px solid rgba(233, 201, 114, 0.75);
+  --shadow-panel: 0 18px 48px rgba(5, 10, 18, 0.58);
+  --shadow-soft: 0 8px 24px rgba(5, 10, 18, 0.35);
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #203146 0%, #101926 70%, #090e16 100%);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.screen.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Loading Screen */
+.screen--loading {
+  z-index: 100;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(201, 161, 77, 0.14) 0%, transparent 52%),
+    linear-gradient(160deg, #162232 0%, #0d1520 100%);
+}
+
+.loading-card {
+  width: min(90vw, 440px);
+  padding: 2.25rem 2rem;
+  text-align: center;
+  background: rgba(18, 28, 42, 0.88);
+  border: var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(8px);
+}
+
+.loading-emblem {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 0.9rem;
+  animation: slow-spin 22s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(201, 161, 77, 0.35));
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.loading-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--parchment);
+}
+
+.loading-subtitle {
+  margin: 0.65rem 0 1.4rem;
+  font-size: 0.92rem;
+  color: var(--parchment-dim);
+}
+
+.loading-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 161, 77, 0.35);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.loading-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--turquoise), var(--gold-bright));
+  border-radius: inherit;
+  transition: width 0.25s ease-out;
+}
+
+.loading-status {
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  color: var(--stone-muted);
+  font-family: var(--font-mono);
+}
+
+/* Primary stage */
+.game-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-panel {
+  max-width: 480px;
+  padding: 2rem;
+  text-align: center;
+  border: var(--border-gold);
+  border-radius: var(--radius-lg);
+  background: rgba(20, 30, 44, 0.78);
+  box-shadow: var(--shadow-soft);
+}
+
+.placeholder-panel h2 {
+  margin: 0.6rem 0 0.4rem;
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+}
+
+.placeholder-panel p {
+  margin: 0 0 1rem;
+  color: var(--parchment-dim);
+  line-height: 1.5;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  border: var(--border-gold);
+  color: var(--gold-bright);
+  background: rgba(201, 161, 77, 0.12);
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 25, 38, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 161, 77, 0.45);
+  border-radius: var(--radius-pill);
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.is-hidden {
+  display: none !important;
+}

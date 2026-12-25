@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Fresco Interferometer (G1107) — A Renaissance architectural wave-interference puzzle game." />
+  <meta name="theme-color" content="#141e2b" />
+  <title>Fresco Interferometer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/dome-emblem.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen screen--loading is-active" role="status" aria-live="polite">
+      <div class="loading-card">
+        <img src="assets/images/dome-emblem.svg" alt="Fresco Interferometer emblem" class="loading-emblem" />
+        <p class="eyebrow">Atelier Instrument No. G1107</p>
+        <h1 class="loading-title">Fresco Interferometer</h1>
+        <p class="loading-subtitle">Calibrating dome conduits &amp; plaster networks…</p>
+        <div class="loading-track" aria-hidden="true">
+          <div id="loading-bar" class="loading-bar"></div>
+        </div>
+        <p id="loading-status" class="loading-status">Initializing architecture</p>
+      </div>
+    </div>
+
+    <!-- Primary Stage (populated in subsequent phases) -->
+    <main id="game-stage" class="game-stage" aria-label="Fresco Interferometer workspace">
+      <div class="placeholder-panel">
+        <img src="assets/images/dome-emblem.svg" alt="" class="placeholder-emblem" width="72" height="72" />
+        <h2>Fresco Interferometer</h2>
+        <p>Base project architecture ready. Canvas engine and menus load in upcoming phases.</p>
+        <span class="badge">Build Phase 01</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
