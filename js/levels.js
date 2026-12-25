@@ -169,6 +169,81 @@
         }
         return [primary, counter];
       }
+    },
+
+    // =====================================================
+    // LEVEL 3 — THE WET PLASTER
+    // =====================================================
+    {
+      id: 3,
+      title: 'The Wet Plaster',
+      theme: 'Restoration Workshop',
+      difficulty: 'Medium',
+      parTime: 42,
+      objective: 'Stabilize all 4 workshop channels before their wet lime plaster hardens and locks.',
+      hint: 'Touch a plate only when ready to align it — drying starts on first turn and locks briefly when dry!',
+      holdRequired: 3.0,
+      tide: { enabled: false, cycleDuration: 28, requiredCycles: 0 },
+      resonance: { initialValue: 16, warningThreshold: 58, dangerThreshold: 78, gainRate: 7.5, decayRate: 13, damageRate: 14 },
+      maxAdjustments: null,
+      channels: [
+        { id: 'c1', x1: 110, y1: 245, x2: 560, y2: 245, width: 42, label: 'Apse I' },
+        { id: 'c2', x1: 640, y1: 245, x2: 1090, y2: 245, width: 42, label: 'Apse II' },
+        { id: 'c3', x1: 110, y1: 475, x2: 560, y2: 475, width: 42, label: 'Cloister I' },
+        { id: 'c4', x1: 640, y1: 475, x2: 1090, y2: 475, width: 42, label: 'Cloister II' }
+      ],
+      sources: [
+        { id: 's1', x: 110, y: 245, amplitude: 19, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's2', x: 640, y: 245, amplitude: 19, k: W, omega: OM, phase: Math.PI * 0.5, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's3', x: 110, y: 475, amplitude: 20, k: W, omega: OM, phase: Math.PI, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's4', x: 640, y: 475, amplitude: 20, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' }
+      ],
+      components: [
+        {
+          id: 'r3a', type: 'reflector', label: 'Wet Mirror I', x: 335, y: 155, radius: 27,
+          angle: 225, stepDeg: 45, targetEbbAngle: 90, outputJunctionIds: ['j1'],
+          plaster: { wet: true, dryTime: 13, temporaryLock: true, relockDuration: 8 }
+        },
+        {
+          id: 'p3a', type: 'phase', label: 'Wet Phase I', x: 865, y: 155, radius: 27,
+          angle: 0, stepDeg: 90, phasePerStep: Math.PI * 0.5, phaseBase: Math.PI * 0.5, targetEbbAngle: 180, outputJunctionIds: ['j2'],
+          plaster: { wet: true, dryTime: 15, temporaryLock: true, relockDuration: 8 }
+        },
+        {
+          id: 'p3b', type: 'phase', label: 'Wet Phase II', x: 335, y: 565, radius: 27,
+          angle: 90, stepDeg: 90, phasePerStep: Math.PI * 0.5, phaseBase: Math.PI, targetEbbAngle: 180, outputJunctionIds: ['j3'],
+          plaster: { wet: true, dryTime: 14, temporaryLock: true, relockDuration: 8 }
+        },
+        {
+          id: 'r3b', type: 'reflector', label: 'Wet Mirror II', x: 865, y: 565, radius: 27,
+          angle: 315, stepDeg: 45, targetEbbAngle: 135, outputJunctionIds: ['j4'],
+          plaster: { wet: true, dryTime: 16, temporaryLock: true, relockDuration: 8 }
+        }
+      ],
+      junctions: [
+        { id: 'j1', label: 'Apse I', channelId: 'c1', sourceId: 's1', x: 335, y: 245, radius: 34, sampleX: 225, targetCancellation: 84, controlIds: ['r3a'] },
+        { id: 'j2', label: 'Apse II', channelId: 'c2', sourceId: 's2', x: 865, y: 245, radius: 34, sampleX: 225, targetCancellation: 84, controlIds: ['p3a'] },
+        { id: 'j3', label: 'Cloister I', channelId: 'c3', sourceId: 's3', x: 335, y: 475, radius: 34, sampleX: 225, targetCancellation: 84, controlIds: ['p3b'] },
+        { id: 'j4', label: 'Cloister II', channelId: 'c4', sourceId: 's4', x: 865, y: 475, radius: 34, sampleX: 225, targetCancellation: 84, controlIds: ['r3b'] }
+      ],
+      evaluateJunction(junction, ctx) {
+        const src = ctx.sourceMap[junction.sourceId];
+        const primary = ctx.tide.applyToWave(src);
+        const comp = ctx.compMap[junction.controlIds[0]];
+        let counter;
+        if (comp.type === 'reflector') {
+          counter = F.Mosaic.transformWave(comp, F.Waves.deriveWave(primary, {
+            phase: primary.phase + Math.PI,
+            color: '#e9c972'
+          }), ctx.tide.direction);
+        } else {
+          counter = F.Mosaic.transformWave(comp, F.Waves.deriveWave(primary, {
+            phase: 0,
+            color: '#e9c972'
+          }), ctx.tide.direction);
+        }
+        return [primary, counter];
+      }
     }
   ];
 
