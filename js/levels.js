@@ -13,6 +13,7 @@
       title: 'The First Resonance',
       theme: 'Introduction to the Renaissance Dome',
       difficulty: 'Easy',
+      parTime: 25,
       objective: 'Rotate both mosaics to cancel waves in the twin channels (≥ 85%) and hold steady.',
       hint: 'Select each glowing mosaic plate and press ← / → (or tap Rotate) until both basins turn calm green.',
       holdRequired: 3.0,
@@ -33,7 +34,7 @@
           type: 'reflector',
           label: 'Mirror I',
           x: 600,
-          y: 145,
+          y: 155,
           angle: 180,
           stepDeg: 45,
           targetEbbAngle: 90,
@@ -44,7 +45,7 @@
           type: 'phase',
           label: 'Phase Plate I',
           x: 600,
-          y: 585,
+          y: 575,
           angle: 0,
           stepDeg: 90,
           phasePerStep: Math.PI * 0.5,
@@ -72,9 +73,99 @@
             phase: 0,
             color: '#e9c972'
           }), ctx.tide.direction);
-          counter = F.Waves.deriveWave(counter, {
-            phase: counter.phase + (ctx.tide.state === 'flood' ? ctx.tide.floodPhaseShift : 0)
-          });
+        }
+        return [primary, counter];
+      }
+    },
+
+    // =====================================================
+    // LEVEL 2 — THE TURNING TIDE
+    // =====================================================
+    {
+      id: 2,
+      title: 'The Turning Tide',
+      theme: 'Twin Channel Courtyard',
+      difficulty: 'Easy-Medium',
+      parTime: 52,
+      objective: 'Hold all three basins ≥ 82% cancelled across 2 ebb/flood tide reversals.',
+      hint: 'When the tide flips to Flood, Mirrors I & II rotate opposite and Phase Plate shifts +90°.',
+      holdRequired: 2.5,
+      tide: { enabled: true, cycleDuration: 18, requiredCycles: 2, floodPhaseShift: Math.PI * 0.5 },
+      resonance: { initialValue: 14, warningThreshold: 58, dangerThreshold: 78, gainRate: 8, decayRate: 13, damageRate: 14 },
+      maxAdjustments: null,
+      channels: [
+        { id: 'c1', x1: 110, y1: 215, x2: 1090, y2: 215, width: 42, label: 'East Courtyard' },
+        { id: 'c2', x1: 110, y1: 365, x2: 1090, y2: 365, width: 44, label: 'Central Nave' },
+        { id: 'c3', x1: 110, y1: 515, x2: 1090, y2: 515, width: 42, label: 'West Courtyard' }
+      ],
+      sources: [
+        { id: 's1', x: 110, y: 215, amplitude: 19, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's2', x: 110, y: 365, amplitude: 21, k: W, omega: OM, phase: Math.PI * 0.25, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's3', x: 110, y: 515, amplitude: 19, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×', floodPhaseOffset: Math.PI * 0.5 }
+      ],
+      components: [
+        {
+          id: 'r2a',
+          type: 'reflector',
+          label: 'Mirror I',
+          x: 410,
+          y: 138,
+          radius: 28,
+          angle: 180,
+          stepDeg: 45,
+          targetEbbAngle: 90,
+          targetFloodAngle: 270,
+          outputJunctionIds: ['j1']
+        },
+        {
+          id: 'r2b',
+          type: 'reflector',
+          label: 'Mirror II',
+          x: 790,
+          y: 290,
+          radius: 28,
+          angle: 135,
+          stepDeg: 45,
+          targetEbbAngle: 45,
+          targetFloodAngle: 225,
+          outputJunctionIds: ['j2']
+        },
+        {
+          id: 'p2',
+          type: 'phase',
+          label: 'Phase Plate',
+          x: 600,
+          y: 590,
+          radius: 28,
+          angle: 0,
+          stepDeg: 90,
+          phasePerStep: Math.PI * 0.5,
+          phaseBase: 0,
+          targetEbbAngle: 180,
+          targetFloodAngle: 270,
+          outputJunctionIds: ['j3']
+        }
+      ],
+      junctions: [
+        { id: 'j1', label: 'North Arch', channelId: 'c1', sourceId: 's1', x: 410, y: 215, radius: 36, sampleX: 300, targetCancellation: 82, controlIds: ['r2a'] },
+        { id: 'j2', label: 'Center Court', channelId: 'c2', sourceId: 's2', x: 790, y: 365, radius: 38, sampleX: 680, targetCancellation: 82, controlIds: ['r2b'] },
+        { id: 'j3', label: 'South Arch', channelId: 'c3', sourceId: 's3', x: 600, y: 515, radius: 36, sampleX: 490, targetCancellation: 82, controlIds: ['p2'] }
+      ],
+      evaluateJunction(junction, ctx) {
+        const src = ctx.sourceMap[junction.sourceId];
+        const primary = ctx.tide.applyToWave(src);
+        const comp = ctx.compMap[junction.controlIds[0]];
+        let counter;
+        if (junction.id === 'j3') {
+          counter = F.Mosaic.transformWave(comp, F.Waves.deriveWave(primary, {
+            phase: 0,
+            color: '#e9c972'
+          }), ctx.tide.direction);
+        } else {
+          counter = F.Mosaic.transformWave(comp, F.Waves.deriveWave(primary, {
+            phase: primary.phase + Math.PI,
+            color: '#e9c972'
+          }), ctx.tide.direction);
         }
         return [primary, counter];
       }
