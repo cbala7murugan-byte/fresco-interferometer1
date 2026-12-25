@@ -161,6 +161,12 @@
         }
         grid.appendChild(card);
       });
+
+      const summaryEl = document.getElementById('levels-summary');
+      if (summaryEl && F.Progression && typeof F.Progression.getSummary === 'function') {
+        const sum = F.Progression.getSummary();
+        summaryEl.textContent = sum.completedCount + '/' + sum.totalLevels + ' Chambers • ★ ' + sum.totalStars + '/' + sum.maxStars;
+      }
     },
 
     bindEvents() {
