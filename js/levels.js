@@ -327,6 +327,81 @@
         }), ctx.tide.direction);
         return [primary, out];
       }
+    },
+
+    // =====================================================
+    // LEVEL 5 — THE DOUBLE CURRENT
+    // =====================================================
+    {
+      id: 5,
+      title: 'The Double Current',
+      theme: 'Grand Flood Chamber',
+      difficulty: 'Hard',
+      parTime: 68,
+      objective: 'Survive 2 rapid tide reversals across 5 channels with limited moves (26).',
+      hint: 'Drag the center Brass Slider to the middle mark, match the 0.75× Crystal, and time Mirrors around surges.',
+      holdRequired: 2.5,
+      tide: { enabled: true, cycleDuration: 15, requiredCycles: 2, floodPhaseShift: Math.PI * 0.5 },
+      resonance: { initialValue: 18, warningThreshold: 55, dangerThreshold: 76, gainRate: 8.5, decayRate: 13, damageRate: 15 },
+      maxAdjustments: 26,
+      hazardInterval: 17,
+      hazardPulse: 5,
+      channels: [
+        { id: 'c1', x1: 100, y1: 185, x2: 560, y2: 185, width: 36, label: 'North Intake' },
+        { id: 'c2', x1: 640, y1: 185, x2: 1100, y2: 185, width: 36, label: 'East Weir' },
+        { id: 'c3', x1: 100, y1: 365, x2: 1100, y2: 365, width: 42, label: 'Grand Floodway' },
+        { id: 'c4', x1: 100, y1: 535, x2: 560, y2: 535, width: 36, label: 'South Drain' },
+        { id: 'c5', x1: 640, y1: 535, x2: 1100, y2: 535, width: 36, label: 'Vault Channel' }
+      ],
+      sources: [
+        { id: 's1', x: 100, y: 185, amplitude: 17, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's2', x: 640, y: 185, amplitude: 17, k: W, omega: OM * 0.75, phase: 0, direction: -1, color: '#78b5d9', label: '0.75×' },
+        { id: 's3', x: 100, y: 365, amplitude: 20, k: W, omega: OM, phase: 0, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's4', x: 100, y: 535, amplitude: 17, k: W, omega: OM, phase: Math.PI, direction: 1, color: '#5ec4be', label: '1.0×' },
+        { id: 's5', x: 640, y: 535, amplitude: 18, k: W, omega: OM * 1.25, phase: Math.PI * 0.5, direction: -1, color: '#e08b69', label: '1.25×' }
+      ],
+      components: [
+        {
+          id: 'r5a', type: 'reflector', label: 'Fast Mirror', x: 330, y: 128, radius: 24,
+          angle: 135, stepDeg: 45, targetEbbAngle: 90, targetFloodAngle: 270, outputJunctionIds: ['j1'],
+          plaster: { wet: true, dryTime: 12, temporaryLock: true, relockDuration: 7 }
+        },
+        {
+          id: 't5a', type: 'tuner', label: 'Harmonic A', x: 870, y: 128, radius: 24,
+          harmonicIndex: 1, targetEbbAngle: 0, targetFloodAngle: 0, outputJunctionIds: ['j2']
+        },
+        {
+          id: 'sl5', type: 'slider', label: 'Tide Rail', x: 600, y: 278, radius: 25,
+          rail: { x1: 420, y1: 278, x2: 780, y2: 278 }, slideT: 0.22, slidePhaseSpan: Math.PI * 2,
+          outputJunctionIds: ['j3']
+        },
+        {
+          id: 'r5b', type: 'reflector', label: 'Slow Mirror', x: 330, y: 598, radius: 24,
+          angle: 225, stepDeg: 45, targetEbbAngle: 180, targetFloodAngle: 0, outputJunctionIds: ['j4'],
+          plaster: { wet: true, dryTime: 20, temporaryLock: true, relockDuration: 7 }
+        },
+        {
+          id: 't5b', type: 'tuner', label: 'Harmonic B', x: 870, y: 598, radius: 24,
+          harmonicIndex: 1, targetEbbAngle: 180, targetFloodAngle: 180, outputJunctionIds: ['j5']
+        }
+      ],
+      junctions: [
+        { id: 'j1', label: 'Intake', channelId: 'c1', sourceId: 's1', x: 330, y: 185, radius: 30, sampleX: 230, targetCancellation: 78, controlIds: ['r5a'] },
+        { id: 'j2', label: 'Weir', channelId: 'c2', sourceId: 's2', x: 870, y: 185, radius: 30, sampleX: 230, targetCancellation: 78, controlIds: ['t5a'] },
+        { id: 'j3', label: 'Floodway', channelId: 'c3', sourceId: 's3', x: 600, y: 365, radius: 36, sampleX: 500, targetCancellation: 78, controlIds: ['sl5'], moveAxis: 'x', moveAmp: 58, moveSpeed: 0.65, weight: 1.3 },
+        { id: 'j4', label: 'Drain', channelId: 'c4', sourceId: 's4', x: 330, y: 535, radius: 30, sampleX: 230, targetCancellation: 78, controlIds: ['r5b'] },
+        { id: 'j5', label: 'Vault', channelId: 'c5', sourceId: 's5', x: 870, y: 535, radius: 30, sampleX: 230, targetCancellation: 78, controlIds: ['t5b'] }
+      ],
+      evaluateJunction(junction, ctx) {
+        const src = ctx.sourceMap[junction.sourceId];
+        const primary = ctx.tide.applyToWave(src);
+        const comp = ctx.compMap[junction.controlIds[0]];
+        const out = F.Mosaic.transformWave(comp, F.Waves.deriveWave(primary, {
+          phase: primary.phase + Math.PI,
+          color: '#e9c972'
+        }), ctx.tide.direction);
+        return [primary, out];
+      }
     }
   ];
 
