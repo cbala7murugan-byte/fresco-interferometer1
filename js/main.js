@@ -48,6 +48,9 @@
     }
 
     setLoadingProgress(85, 'Preparing dome scaffold');
+    if (F.UI && typeof F.UI.init === 'function') {
+      F.UI.init();
+    }
     if (F.Game && typeof F.Game.init === 'function') {
       F.Game.init();
     }

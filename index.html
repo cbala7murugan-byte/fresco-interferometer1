@@ -8,6 +8,7 @@
   <title>Fresco Interferometer</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/dome-emblem.svg" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -25,15 +26,180 @@
       </div>
     </div>
 
-    <!-- Primary Stage -->
+    <!-- Primary Canvas Stage -->
     <main id="game-stage" class="game-stage" aria-label="Fresco Interferometer workspace">
       <canvas id="game-canvas" aria-label="Renaissance dome wave interferometer canvas"></canvas>
     </main>
+
+    <!-- Main Menu -->
+    <section data-screen="main-menu" class="screen screen--menu" aria-label="Main menu">
+      <div class="menu-panel menu-panel--hero">
+        <img src="assets/images/dome-emblem.svg" alt="Fresco Interferometer crest" class="menu-crest" />
+        <p class="eyebrow">Renaissance Wave Puzzle • G1107</p>
+        <h1 class="menu-title">Fresco Interferometer</h1>
+        <p class="menu-tagline">
+          Align mosaic reflectors across reversing dome tides to cancel destructive ripples before wet lime plaster hardens.
+        </p>
+        <div class="menu-actions">
+          <button type="button" class="btn btn--primary" data-nav="play">Play</button>
+          <button type="button" class="btn" data-nav="levels">Level Selection</button>
+          <div class="menu-actions-row">
+            <button type="button" class="btn" data-nav="how-to-play">How to Play</button>
+            <button type="button" class="btn" data-nav="settings">Settings</button>
+          </div>
+          <button type="button" class="btn btn--ghost" data-nav="credits">Credits</button>
+        </div>
+        <p class="menu-footnote">Six Progressive Dome Chambers • HTML5 Canvas</p>
+      </div>
+    </section>
+
+    <!-- Level Selection -->
+    <section data-screen="levels" class="screen screen--menu" aria-label="Level selection">
+      <div class="menu-panel menu-panel--wide">
+        <div class="panel-header">
+          <h2>Dome Chambers</h2>
+          <button type="button" class="btn btn--sm btn--ghost" data-nav="main-menu">Main Menu</button>
+        </div>
+        <div id="levels-grid" class="levels-grid"></div>
+        <div class="panel-footer">
+          <span style="font-size:0.8rem;color:var(--stone-muted);">Complete each chamber to unlock the next.</span>
+          <button type="button" class="btn btn--sm" data-nav="how-to-play">Guide</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Play -->
+    <section data-screen="how-to-play" class="screen screen--menu" aria-label="How to play">
+      <div class="menu-panel menu-panel--wide">
+        <div class="panel-header">
+          <h2>How to Play</h2>
+          <button type="button" class="btn btn--sm btn--ghost" data-nav="back">Back</button>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>1. Destructive Interference</h3>
+            <p>Incoming turquoise water waves meet golden counter-waves at bronze basins. Match frequency and align the phase opposite (180°) so ripples cancel to stillness.</p>
+            <p class="guide-formula">y(x,t) = A sin(kx − ωt + φ)<br/>y_total = y₁ + y₂ → 0</p>
+          </article>
+          <article class="guide-card">
+            <h3>2. Tide Reversals</h3>
+            <p>Channels alternate between <strong>Ebb</strong> and <strong>Flood</strong> currents. When the tide turns, wave travel flips — forcing quick realignment before resonance rises.</p>
+          </article>
+          <article class="guide-card">
+            <h3>3. Wet Lime Plaster</h3>
+            <p>Plaster-coated mosaics begin drying after your first touch (or passively in late chambers). Once dry, they lock solidly in place. Plan your sequence carefully.</p>
+          </article>
+          <article class="guide-card">
+            <h3>4. Resonance &amp; Stability</h3>
+            <p>Unbalanced waves pump energy into the dome ribs. Keep resonance below the red threshold and hold required cancellation across the tide cycles to win.</p>
+          </article>
+        </div>
+        <div class="controls-list" aria-label="Controls reference">
+          <div><span>Select component</span><span class="kbd">Click / Tap</span></div>
+          <div><span>Rotate component</span><span class="kbd">← / → or Buttons</span></div>
+          <div><span>Slide rail mosaic</span><span class="kbd">Drag</span></div>
+          <div><span>Pause / Resume</span><span class="kbd">Space / Esc</span></div>
+          <div><span>Restart chamber</span><span class="kbd">R</span></div>
+          <div><span>Show hint</span><span class="kbd">H</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section data-screen="settings" class="screen screen--menu" aria-label="Settings">
+      <div class="menu-panel">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <button type="button" class="btn btn--sm btn--ghost" data-nav="back">Back</button>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <label for="opt-sound">Sound Effects</label>
+              <small>Water ripples, rotations, alerts, and alignment chimes</small>
+            </div>
+            <input id="opt-sound" class="toggle-input" type="checkbox" checked />
+          </div>
+          <div class="setting-row">
+            <div>
+              <label for="opt-sfx-vol">SFX Volume</label>
+            </div>
+            <div class="setting-control">
+              <input id="opt-sfx-vol" type="range" min="0" max="100" value="75" />
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <label for="opt-music">Background Music</label>
+              <small>Atmospheric Renaissance lute-inspired harmony</small>
+            </div>
+            <input id="opt-music" class="toggle-input" type="checkbox" checked />
+          </div>
+          <div class="setting-row">
+            <div>
+              <label for="opt-music-vol">Music Volume</label>
+            </div>
+            <div class="setting-control">
+              <input id="opt-music-vol" type="range" min="0" max="100" value="45" />
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <label for="opt-quality">Animation Quality</label>
+              <small>Lower quality improves battery life on phones</small>
+            </div>
+            <select id="opt-quality">
+              <option value="high">High</option>
+              <option value="medium">Balanced</option>
+              <option value="low">Performance</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <label for="opt-shake">Screen Shake</label>
+              <small>Subtle tremor on resonance overload</small>
+            </div>
+            <input id="opt-shake" class="toggle-input" type="checkbox" checked />
+          </div>
+          <div class="setting-row">
+            <div>
+              <label for="opt-compact">Compact Mobile HUD</label>
+              <small>Tighter bars for smaller screens</small>
+            </div>
+            <input id="opt-compact" class="toggle-input" type="checkbox" />
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-reset-progress" type="button" class="btn btn--sm btn--danger">Reset Progress</button>
+          <button type="button" class="btn btn--sm btn--primary" data-nav="back">Done</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credits -->
+    <section data-screen="credits" class="screen screen--menu" aria-label="Credits">
+      <div class="menu-panel">
+        <div class="panel-header">
+          <h2>Credits</h2>
+          <button type="button" class="btn btn--sm btn--ghost" data-nav="main-menu">Main Menu</button>
+        </div>
+        <div class="credits-body">
+          <img src="assets/images/dome-emblem.svg" alt="" width="64" height="64" />
+          <h3>Fresco Interferometer (G1107)</h3>
+          <p>Original Renaissance scientific puzzle concept &amp; architecture.</p>
+          <h3>Technology</h3>
+          <p>Pure HTML5 Canvas, CSS3, Vanilla JavaScript &amp; Web Audio API.<br/>Zero external engines or mandatory network dependencies.</p>
+          <h3>Physics Model</h3>
+          <p>Real-time wave superposition: <code>y(x,t) = A sin(kx − ωt + φ)</code></p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script src="js/storage.js"></script>
   <script src="js/physics.js"></script>
   <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
